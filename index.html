@@ -651,6 +651,19 @@
 .cheki-note2{text-align:center;font-weight:800;color:#ffd7ef;margin-top:12px;font-size:15px}
 .cheki-inner .plabel{color:#fff;text-shadow:0 0 8px rgba(0,229,255,.65)}
 button.swipe-side{cursor:pointer;font-family:inherit;pointer-events:auto}
+.sanka-oneline{white-space:nowrap;font-size:min(14px,3.55vw)!important;letter-spacing:0}
+
+/* 参加表明フォーム コンパクト化 */
+.sanka-card{padding:16px 16px}
+.sanka-step{margin-bottom:6px}
+.sanka-sns{gap:8px}
+.sanka-sns label{height:46px;padding:8px 10px}
+.sanka-label{margin:10px 0 4px}
+.sanka-input{padding:10px 12px;font-size:16px}
+.sanka-card p{line-height:1.55}
+.sanka-submit{margin-top:14px;padding:13px}
+.sanka-status-btns{margin-top:10px;gap:8px}
+.sanka-status-btns button{padding:10px 6px}
 </style>
 <meta name="description" content="静岡初！ホロライブオンリーDJイベント #ホロリズム 1st ANNIVERSARY 2027.4.11(Sun) G2 SHIZUOKA">
 <meta property="og:title" content="#ホロリズム 1st ANNIVERSARY">
@@ -1161,7 +1174,7 @@ G2 SHIZUOKA（静岡）</p>
 <section id="sanka" class="sanka">
   <div class="guest-banner"><span>参加表明</span></div>
   <div class="sanka-card" id="sankaForm">
-    <p style="margin-bottom:14px;">参加表明の締切：<span class="cyan">2027.04.10 (Sat) 23:59</span>まで</p>
+    <p class="sanka-oneline" style="margin-bottom:14px;">参加表明の締切：<span class="cyan">2027.04.10 (Sat) 23:59</span>まで</p>
     <div class="sanka-step">SNSを選択</div>
     <div class="sanka-sns">
       <label><input type="radio" name="sankaSns" value="X" checked onchange="sankaSnsChange()"><svg class="sns-icon" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg><span>X<br><span class="sns-sub">（旧Twitter）</span></span></label>
@@ -1170,20 +1183,20 @@ G2 SHIZUOKA（静岡）</p>
       <label><input type="radio" name="sankaSns" value="その他" onchange="sankaSnsChange()"><svg class="sns-icon" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="#fff"/><circle cx="12" cy="12" r="2" fill="#fff"/><circle cx="19" cy="12" r="2" fill="#fff"/></svg><span>その他</span></label>
     </div>
     <div id="sankaStep1">
-      <div class="sanka-step" style="margin-top:22px;">STEP 1</div>
+      <div class="sanka-step" style="margin-top:14px;">STEP 1</div>
       <p>公式Xリストをフォローしてください。</p>
       <a class="sanka-listbtn" href="https://x.com/i/lists/2131033261229085139" target="_blank" rel="noopener">𝕏 リストをフォローする</a>
     </div>
-    <div class="sanka-step" style="margin-top:22px;" id="sankaStep2Label">STEP 2</div>
-    <p>アカウント名とIDを入力して送信してください。</p>
+    <div class="sanka-step" style="margin-top:14px;" id="sankaStep2Label">STEP 2</div>
+    <p class="sanka-oneline">アカウント名とIDを入力して送信してください。</p>
     <label class="sanka-label" for="sankaName">アカウント名（表示名）</label>
     <input class="sanka-input" id="sankaName" type="text" placeholder="例：ホロリズム -holorhythm-" autocomplete="off">
     <label class="sanka-label" for="sankaId">アカウントID（@は不要）</label>
     <input class="sanka-input" id="sankaId" type="text" placeholder="例：holorhythm0314" autocomplete="off" autocapitalize="off">
     <label class="sanka-label" for="sankaPass">パスワードを決めてください（半角英数字2文字）</label>
     <input class="sanka-input" id="sankaPass" type="text" placeholder="例：a1" autocomplete="off" autocapitalize="off" maxlength="2">
-    <p style="font-size:13px;margin-top:6px;">ステータス変更・取り消しのときに必要です。忘れないようにしてください。</p>
-    <div class="sanka-step" style="margin-top:22px;">参加ステータス</div>
+    <p style="font-size:13px;margin-top:6px;">ステータス変更・取り消しのときに必要です。<br>忘れないようにしてください。</p>
+    <div class="sanka-step" style="margin-top:14px;">参加ステータス</div>
     <div class="sanka-sns">
       <label><input type="radio" name="sankaStatus" value="参加" checked><span>参加</span></label>
       <label><input type="radio" name="sankaStatus" value="興味あり"><span>興味あり</span></label>
@@ -1191,7 +1204,7 @@ G2 SHIZUOKA（静岡）</p>
     <label class="sanka-check" id="sankaCheckLabel"><input type="checkbox" id="sankaFollow" onchange="sankaBtnUpdate()"> 公式Xリストをフォロー完了</label>
     <button class="sanka-submit" id="sankaBtn" onclick="sankaSend()" disabled>参加表明する</button>
     <p class="sanka-msg" id="sankaMsg"></p>
-    <div class="sanka-step" style="margin-top:22px;">ステータス変更・取り消し</div>
+    <div class="sanka-step" style="margin-top:14px;">ステータス変更・取り消し</div>
     <p>登録済みの方は、上のフォームに同じSNS・アカウント名・ID・パスワードを入力して、下のボタンで変更できます。</p>
     <div class="sanka-status-btns">
       <button onclick="sankaStatusChange('参加')">参加にする</button>
@@ -1289,7 +1302,7 @@ function sankaLoadList() {
         groups[st].forEach(function(p) {
           var url = sankaProfileUrl(p.sns, p.id);
           var name = p.name.replace(/</g, '&lt;');
-          out += '<div class="sanka-person"><span class="sns-tag">' + p.sns + '</span>' +
+          out += '<div class="sanka-person"><span class="sns-tag">' + (p.sns === 'Instagram' ? 'Insta' : p.sns) + '</span>' +
                  (url ? '<a href="' + url + '" target="_blank" rel="noopener">' + name + '</a>' : '<span>' + name + '</span>') +
                  '</div>';
         });
