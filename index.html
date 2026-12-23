@@ -664,6 +664,14 @@ button.swipe-side{cursor:pointer;font-family:inherit;pointer-events:auto}
 .sanka-submit{margin-top:14px;padding:13px}
 .sanka-status-btns{margin-top:10px;gap:8px}
 .sanka-status-btns button{padding:10px 6px}
+.grid-3{grid-template-columns:repeat(3,1fr);gap:10px}
+.grid-3 .name{font-size:14px}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-3 .card{min-width:0}
+.grid-3 .name{font-size:13px;white-space:nowrap;overflow:hidden}
+.grid-3 .cats{flex-wrap:wrap}
+.access-counter{text-align:center;margin:34px 0 6px;font-size:14px;font-weight:800;color:#9beaff;letter-spacing:.14em}
+.access-counter b{font-size:22px;color:#ff2daa;text-shadow:0 0 12px rgba(255,45,170,.8);padding:0 3px}
 </style>
 <meta name="description" content="静岡初！ホロライブオンリーDJイベント #ホロリズム 1st ANNIVERSARY 2027.4.11(Sun) G2 SHIZUOKA">
 <meta property="og:title" content="#ホロリズム 1st ANNIVERSARY">
@@ -713,7 +721,7 @@ button.swipe-side{cursor:pointer;font-family:inherit;pointer-events:auto}
 <div class="concept-frame info-frame">
   <span class="clabel">EVENT INFO</span>
   <p class="date"><span class="bigdate">2027.04.11</span> (Sun)<br>
-OPEN 13:00 / CLOSE 19:30<br>
+OPEN 12:30 / CLOSE 19:30<br>
 <span class="cyan">コスプレ入場は12:00から可能</span><br>
 G2 SHIZUOKA（静岡）</p>
   <a class="venue-btn" href="#venue"><svg viewBox="0 0 24 24" style="width:20px;height:20px;vertical-align:-4px;margin-right:8px;"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7z" fill="#ff4d4d"/><circle cx="12" cy="9" r="2.8" fill="#fff"/></svg>開催場所について</a>
@@ -907,7 +915,7 @@ G2 SHIZUOKA（静岡）</p>
   </div>
 </div>
 <div class="regular-banner" id="regular"><span>REGULAR CREW</span></div>
-<div class="grid">
+<div class="grid grid-3">
   <div class="dj">
     <input type="checkbox" id="dj-nadia" class="toggle">
     <label class="card" for="dj-nadia">
@@ -1375,7 +1383,7 @@ function sankaMakeTicket(res, pass) {
   }
   x.font = '44px sans-serif'; x.fillStyle = '#cfe9ff';
   x.fillText('2027.04.11 (Sun)', 540, 1105);
-  x.fillText('OPEN 13:00 / CLOSE 19:30', 540, 1140);
+  x.fillText('OPEN 12:30 / CLOSE 19:30', 540, 1140);
   x.fillText('G2 SHIZUOKA（静岡）', 540, 1205);
   x.font = '36px sans-serif'; x.fillStyle = '#ff5cbf';
   x.fillText('当日受付でこの画面を見せてください', 540, 1250);
@@ -1430,6 +1438,15 @@ function maronSwipeUpdate(el) {
   document.getElementById('swipeDot0').className = idx === 0 ? 'on' : '';
   document.getElementById('swipeDot1').className = idx === 1 ? 'on' : '';
 }
+</script>
+<div class="access-counter">アクセス数 <b id="accessCount">--</b></div>
+<script>
+(function(){
+  fetch(SANKA_URL + '?action=count').then(function(r){return r.json();}).then(function(d){
+    if(d && d.ok){document.getElementById('accessCount').textContent=d.count;
+}
+  }).catch(function(){});
+})();
 </script>
 </body>
 </html>
