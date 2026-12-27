@@ -225,7 +225,7 @@
 
   .concept {
     max-width: 560px; margin: 14px auto 4px; text-align: center;
-    font-size: clamp(11.5px, 3.2vw, 16px); font-weight: 800; line-height: 1.8; color: #fff; white-space: nowrap;
+    font-size: clamp(12px, 3.8vw, 14.5px); font-weight: 700; line-height: 1.9; color: #f2ecff;
     text-shadow: 0 0 10px rgba(0, 0, 0, .55);
   }
   .concept .pink { color: #ff5cbf; text-shadow: 0 0 12px rgba(255, 45, 170, .8); }
@@ -737,7 +737,7 @@ button.swipe-side{cursor:pointer;font-family:inherit;pointer-events:auto}
 <div class="concept-frame">
   <span class="clabel">EVENT CONCEPT</span>
 <p class="concept"><span class="pink">静岡初！</span><span class="cyan">ホロライブ</span>オンリーDJイベントを開催！<br>
-<span class="cyan">ホロライブ</span>楽曲でリズムに乗って楽しむを<span class="pink">コンセプト</span>に<br>
+<span class="cyan">ホロライブ</span>楽曲でリズムに乗って楽しむを<br><span class="pink">コンセプト</span>に<br>
 <span class="cyan">ホロリス</span>同士交流も深め全員で楽しむ<br>
 非公式クラブイベントです。</p>
 <div class="gallery party-gallery">
@@ -1487,6 +1487,37 @@ function maronSwipeUpdate(el) {
     if(d && d.ok){document.getElementById('accessCount').textContent=d.count;
 }
   }).catch(function(){});
+})();
+</script>
+
+<style>
+.tap-hint{position:fixed;left:50%;top:62%;transform:translate(-50%,-50%);z-index:9999;pointer-events:none;text-align:center;opacity:0}
+.tap-hint.show{animation:tapHint 2.6s ease forwards}
+.tap-hint.show .label{animation:tapGlitch 2.6s ease both}
+@keyframes tapGlitch{0%{opacity:0;transform:scale(1.18);filter:blur(8px) hue-rotate(90deg)}18%{opacity:1;transform:translateX(-5px);filter:drop-shadow(4px 0 rgba(255,45,170,.9)) drop-shadow(-4px 0 rgba(0,229,255,.9))}30%{transform:translateX(4px)}42%{transform:translateX(-2px);filter:drop-shadow(2px 0 rgba(255,45,170,.7)) drop-shadow(-2px 0 rgba(0,229,255,.7))}55%,78%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:scale(.96);filter:blur(6px)}}
+.tap-hint .ring{width:74px;height:74px;margin:0 auto;border:4px solid #7fd4ff;border-radius:50%;box-shadow:0 0 24px #7fd4ff,inset 0 0 18px rgba(127,212,255,.6);animation:tapRing 1.1s ease-in-out 2}
+.tap-hint .finger{font-size:52px;margin-top:-38px;animation:tapFinger 1.1s ease-in-out 2}
+.tap-hint .label{margin-top:16px;color:#fff;font-weight:bold;font-size:16px;text-shadow:0 0 12px rgba(127,212,255,.9),0 2px 6px #000}
+@keyframes tapHint{0%{opacity:0}12%{opacity:1}82%{opacity:1}100%{opacity:0}}
+@keyframes tapRing{0%{transform:scale(.55);opacity:.4}45%{transform:scale(1);opacity:1}100%{transform:scale(1.25);opacity:.25}}
+@keyframes tapFinger{0%,100%{transform:translateY(8px) scale(1)}45%{transform:translateY(0) scale(.9)}}
+.card-glitch{animation:logoIn 1.1s cubic-bezier(.2,.9,.25,1) both}
+</style>
+<div class="tap-hint" id="tapHint"><div class="label" style="font-size:34px;white-space:nowrap;">▷画像をTAP◁</div></div>
+<script>
+(function(){
+  var shown=false;
+  var target=document.getElementById('special');
+  if(!target||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting&&!shown){
+        shown=true;io.disconnect();
+        setTimeout(function(){document.getElementById('tapHint').classList.add('show');},350);
+      }
+    });
+  },{threshold:0.35});
+  io.observe(target);
 })();
 </script>
 </body>
