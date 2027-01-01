@@ -1258,7 +1258,7 @@ G2 SHIZUOKA（静岡）</p>
 <div class="access-counter">アクセス数 <b id="accessCount">--</b></div>
 <script>
 (function(){
-  fetch(SANKA_URL + '?action=count').then(function(r){return r.json();}).then(function(d){
+  fetch('https://script.google.com/macros/s/AKfycbzXwoH7hTOfcP35D7rCQ2h4HpYP-h9xUQh1Hfnb-BbXbbPrJQu_1_Ls9dHH-jWMdPU/exec?action=count').then(function(r){return r.json();}).then(function(d){
     if(d && d.ok){document.getElementById('accessCount').textContent=d.count;
 }
   }).catch(function(){});
